@@ -1,731 +1,1121 @@
 <!doctype html>
-<html lang="tr" data-bs-theme="dark">
+<html lang="tr">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>TEDx Adana Fen 2026</title>
-
-  <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32">
-  <link rel="shortcut icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" href="/favicon.png">
-
-  <meta property="og:title" content="TEDx Adana Fen">
-  <meta property="og:description" content="Fikir. Dönüşüm. Gelecek. Adana Fen Lisesi öğrencileri tarafından organize edilen TEDx etkinliği.">
-  <meta property="og:image" content="https://www.tedxadanafen.com/favicon.png">
-  <meta property="og:image:type" content="image/png">
-  <meta property="og:image:width" content="600">
-  <meta property="og:image:height" content="600">
-  <meta property="og:url" content="https://www.tedxadanafen.com">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09090b">
+  <meta name="description" content="TEDx Adana Fen Lisesi 2026 — Başarının Anatomisi. Fikir. Dönüşüm. Gelecek.">
+  <meta property="og:title" content="TEDx Adana Fen Lisesi 2026 | Başarının Anatomisi">
+  <meta property="og:description" content="27 Aralık 2026 • Saat 14.00">
   <meta property="og:type" content="website">
+  <title>TEDx Adana Fen Lisesi 2026 — Başarının Anatomisi</title>
 
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "TEDx Adana Fen",
-    "url": "https://www.tedxadanafen.com",
-    "logo": "https://www.tedxadanafen.com/favicon.png"
-  }
-  </script>
-
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --brand-red: #e62b1e;
-      --brand-dark: #0b0b0d;
-      --brand-gray: #1a1a1d;
-      --text-muted: #a0a4ad;
-      --brand-yellow: #e1ad01; 
-      --card-bg: #111114;
-      --card-border: #1f1f24;
+      --red: #e62b1e;
+      --red-dark: #b91d16;
+      --bg: #09090b;
+      --surface: #111115;
+      --surface-2: #17171c;
+      --line: rgba(255,255,255,.12);
+      --white: #f7f7f5;
+      --muted: #a5a5ad;
+      --max: 1200px;
+      --nav-height: 78px;
     }
 
-    html, body {
-      scroll-behavior: smooth;
-      background: radial-gradient(1200px 600px at 10% 10%, #121217, #0b0b0d);
-      color: #eceef2;
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--white);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+    ::selection { color: #fff; background: var(--red); }
 
-    .navbar {
-      backdrop-filter: blur(6px);
-      background: rgba(12, 12, 14, 0.75) !important;
-      border-bottom: 1px solid #1f1f24;
+    /* Orijinal TEDx Tipografi Kimliği: Daha büyük ve sağ üstte konumlanan X */
+    .tedx-wordmark {
+      display: inline-flex;
+      align-items: flex-start;
+      font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+      font-weight: 900;
+      letter-spacing: -0.05em;
+      line-height: 0.92;
+      color: var(--red);
     }
-
-    .nav-link { 
-      color: #cfd2d8 !important; 
+    .tedx-wordmark .x-sup {
+      font-size: 0.74em;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 0.8;
+      margin-left: 0.01em;
+      transform: translateY(-0.14em);
     }
-
-    .nav-link:hover,
-    .nav-link.active { 
-      color: var(--brand-red) !important; 
-    }
-
-    .btn-brand {
-      background: var(--brand-red);
-      border: none;
+    .tedx-wordmark--white {
       color: #fff;
-      box-shadow: 0 10px 30px rgba(230, 43, 30, 0.25);
     }
 
-    .btn-brand:hover { 
-      background: #cc261a; 
+    .page-progress {
+      position: fixed; inset: 0 auto auto 0; z-index: 1000;
+      width: 0; height: 3px; background: var(--red);
     }
+    .container { width: min(var(--max), calc(100% - 48px)); margin-inline: auto; }
 
-    .section {
-      padding: 90px 0;
-      border-top: 1px solid #1f1f24;
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px;
+      color: var(--red); font-size: .74rem; font-weight: 800;
+      letter-spacing: .2em; text-transform: uppercase;
     }
+    .eyebrow::before { content: ""; width: 26px; height: 2px; background: var(--red); }
 
+    .section { padding: 112px 0; position: relative; border-top: 1px solid rgba(255,255,255,.06); }
+    .section-head { max-width: 780px; margin-bottom: 48px; }
     .section-title {
-      font-weight: 800;
-      letter-spacing: .5px;
-      font-size: clamp(1.6rem, 2.5vw, 2.4rem);
+      margin: 14px 0 14px;
+      font-family: "Barlow Condensed", Impact, sans-serif;
+      font-size: clamp(3rem, 7vw, 5.8rem);
+      line-height: .91; font-weight: 800;
+      letter-spacing: -.025em; text-transform: uppercase;
     }
+    .section-title .accent { color: var(--red); }
+    .section-intro { color: var(--muted); max-width: 680px; font-size: 1rem; }
+    .red-rule { width: 74px; height: 4px; background: var(--red); margin-top: 24px; }
 
-    .section-kicker {
-      color: var(--text-muted);
-      font-size: .95rem;
-      letter-spacing: .12rem;
-      text-transform: uppercase;
+    .inline-link {
+      color: #fff;
+      text-decoration: underline;
+      text-decoration-color: var(--red);
+      text-underline-offset: 4px;
+      transition: color .2s ease;
     }
+    .inline-link:hover { color: var(--red); }
 
+    /* Navigation */
+    .site-header {
+      position: fixed; inset: 0 0 auto; height: var(--nav-height); z-index: 100;
+      background: rgba(9,9,11,.92); border-bottom: 1px solid rgba(255,255,255,.09);
+      backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    }
+    .nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 11px; min-width: 180px; }
+    .brand-mark { font-size: 1.65rem; }
+    .brand-caption { color: #d8d8dc; font-size: .64rem; line-height: 1.25; letter-spacing: .07em; text-transform: uppercase; }
+    .nav-links { display: flex; align-items: center; gap: clamp(12px, 1.8vw, 26px); }
+    .nav-links a { color: #c9c9ce; font-size: .76rem; font-weight: 600; transition: color .2s ease; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--red); }
+
+    .nav-cta, .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 22px; border: 1px solid var(--red);
+      background: var(--red); color: #fff; font-size: .78rem; font-weight: 800;
+      letter-spacing: .06em; text-transform: uppercase; cursor: pointer;
+      transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease;
+    }
+    .nav-cta { min-height: 40px; padding-inline: 17px; font-size: .7rem; white-space: nowrap; }
+    .nav-cta:hover, .button:hover { background: #c92319; border-color: #c92319; transform: translateY(-2px); }
+    .button-outline { background: transparent; border-color: rgba(255,255,255,.42); color: #fff; }
+    .button-outline:hover { background: #fff; color: #09090b; border-color: #fff; }
+    .button-sm { min-height: 36px; padding: 0 14px; font-size: .68rem; }
+
+    .menu-toggle { display: none; width: 44px; height: 44px; border: 1px solid var(--line); background: var(--surface); color: #fff; cursor: pointer; }
+    .menu-toggle svg { width: 22px; height: 22px; }
+
+    /* Hero */
     .hero {
-      padding: 120px 0 80px 0;
+      min-height: max(720px, 100svh);
+      padding: calc(var(--nav-height) + 80px) 0 82px;
+      display: flex; align-items: center;
+      position: relative; isolation: isolate; overflow: hidden;
       background:
-        radial-gradient(600px 280px at 88% 15%, rgba(230, 43, 30, .12), transparent 60%),
-        radial-gradient(800px 420px at 10% 80%, rgba(255,255,255,.04), transparent 60%);
+        linear-gradient(90deg, rgba(5,6,9,.96) 0%, rgba(5,6,9,.78) 48%, rgba(5,6,9,.55) 100%),
+        linear-gradient(0deg, rgba(5,6,9,.9), rgba(5,6,9,.08)),
+        url("images/afl-hero.jpg") center 45% / cover no-repeat,
+        #101015;
     }
-
-    .card-modern {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 16px;
+    .hero::before, .hero::after {
+      content: ""; position: absolute; z-index: 0; pointer-events: none; transform: skewX(-23deg);
     }
-
-    .timeline { 
-      position: relative; 
-      padding-left: 2rem; 
+    .hero::before {
+      width: 24%; height: 140%; right: 8%; top: -20%;
+      background: linear-gradient(180deg, rgba(230,43,30,.34), rgba(230,43,30,.02));
+      border-left: 2px solid rgba(230,43,30,.65); border-right: 2px solid rgba(230,43,30,.3);
     }
+    .hero::after { width: 8%; height: 130%; right: 31%; top: -15%; background: rgba(230,43,30,.1); }
 
-    .timeline::before {
-      content: "";
-      position: absolute;
-      left: .75rem;
-      top: 0;
-      bottom: 0;
-      width: 2px;
-      background: #2a2a31;
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(280px, .65fr); align-items: end; gap: 50px; position: relative; z-index: 1; }
+    .hero-kicker { display: flex; align-items: center; gap: 7px; color: #eee; font-size: .78rem; font-weight: 700; letter-spacing: .23em; text-transform: uppercase; }
+    .hero-kicker .tedx-wordmark { font-size: .95rem; letter-spacing: -.04em; }
+    .hero-title {
+      margin: 22px 0 18px; max-width: 820px;
+      font-family: "Barlow Condensed", Impact, sans-serif;
+      font-size: clamp(5rem, 12vw, 10.8rem); line-height: .77; letter-spacing: -.045em;
+      font-weight: 900; text-transform: uppercase;
     }
+    .hero-title span { display: block; }
+    .hero-title .red { color: var(--red); text-shadow: 0 8px 35px rgba(230,43,30,.18); }
+    .hero-subtitle { max-width: 590px; color: #dedee2; font-size: clamp(1rem, 1.7vw, 1.2rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
 
-    .tl-item { 
-      position: relative; 
-      margin-bottom: 1.25rem; 
-      padding-left: .5rem; 
+    .hero-side {
+      align-self: end;
+      border-left: 3px solid var(--red);
+      padding: 16px 0 16px 26px;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, rgba(230,43,30,.12), transparent);
     }
+    .hero-side-label { color: #c7c7cc; font-size: .7rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
+    .hero-date { margin: 7px 0 20px; font-family: "Barlow Condensed", sans-serif; font-size: 2.7rem; font-weight: 800; line-height: .95; }
+    .hero-place { color: #d1d1d6; font-size: .9rem; }
+    .hero-place strong { display: block; color: #fff; margin-top: 3px; }
 
-    .tl-item::before {
-      content: "";
-      position: absolute;
-      left: -1rem;
-      top: .45rem;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--brand-red);
-      box-shadow: 0 0 0 4px rgba(230, 43, 30, .12);
+    /* Kayan Kırmızı Şerit */
+    .marquee-strip {
+      width: 100%;
+      background: var(--red);
+      color: #fff;
+      overflow: hidden;
+      padding: 13px 0;
+      border-top: 1px solid rgba(255,255,255,.2);
+      border-bottom: 1px solid rgba(0,0,0,.4);
     }
-
-    .tl-time { 
-      color: var(--text-muted); 
-      font-size: .9rem; 
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
     }
-
-    .speaker-card {
-      display: grid;
-      grid-template-columns: 120px 1fr;
-      gap: 1.25rem;
-      padding: 1.25rem;
+    .marquee-strip:hover .marquee-track { animation-play-state: paused; }
+    .marquee-group {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      gap: 22px;
+      padding-right: 22px;
     }
-
-    .speaker-img {
-      width: 120px;
-      height: 120px;
-      border-radius: 12px;
-      object-fit: cover;
-      background: linear-gradient(135deg, #1f1f24, #141418);
-      border: 1px solid #26262c;
-    }
-
-    .speaker-name { font-weight: 800; }
-    .speaker-role { color: var(--text-muted); font-style: italic; }
-    .speaker-bio { color: #d9dbe1; }
-
-    .venue-card .badge {
-      background: rgba(230,43,30,.12);
-      color: #ffb7ae;
-      border: 1px solid rgba(230,43,30,.25);
-    }
-
-    .team-group-title {
+    .marquee-group span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.22rem;
       font-weight: 800;
-      font-size: 1.3rem;
-      text-align: center;
-      color: #e1e3e8;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .marquee-group .tedx-wordmark {
+      font-size: 1.15rem;
+      letter-spacing: -.04em;
+    }
+    .marquee-group b {
+      font-size: .85rem;
+      opacity: .75;
+    }
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
-    .team-list {
+    /* Tema & Mekân */
+    .about-copy { max-width: 780px; }
+    .about-copy p { color: #c2c2c9; }
+    .about-question {
+      border-left: 4px solid var(--red); padding: 10px 0 10px 24px; margin: 30px 0;
+      font-family: "Barlow Condensed", sans-serif; font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 700; line-height: 1.03;
+    }
+    .venue-notice {
+      margin-top: 22px;
+      padding: 15px 18px;
+      background: var(--surface);
+      border-left: 3px solid var(--red);
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: #dedee4;
+      font-size: .9rem;
+    }
+    .venue-notice strong { color: #fff; }
+    .about-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+
+    /* Konuşmacılar */
+    .speakers-section, .gallery-section { background: #101014; }
+    .speakers-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .speaker-card {
+      min-width: 0; background: #17171c;
+      border: 1px solid rgba(255,255,255,.08); border-bottom: 3px solid var(--red);
+      transition: transform .25s ease, border-color .25s ease;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .speaker-card:hover { transform: translateY(-7px); border-color: rgba(230,43,30,.7); }
+    .speaker-photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: linear-gradient(145deg, #303038, #111115 65%); }
+    .speaker-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; z-index: 1; }
+    .speaker-initials { position: absolute; z-index: 0; inset: 0; display: grid; place-items: center; font-family: "Barlow Condensed", sans-serif; font-size: 4.5rem; font-weight: 900; color: rgba(255,255,255,.85); }
+    .speaker-index { position: absolute; z-index: 2; top: 12px; left: 12px; color: #fff; background: var(--red); padding: 4px 8px; font-size: .65rem; font-weight: 800; letter-spacing: .12em; }
+
+    .speaker-info { padding: 18px 16px 20px; display: flex; flex-direction: column; flex: 1; }
+    .speaker-name { min-height: 54px; margin: 0; font-family: "Barlow Condensed", sans-serif; font-size: clamp(1.35rem, 1.9vw, 1.8rem); line-height: .98; font-weight: 800; text-transform: uppercase; }
+    .speaker-role { color: var(--red); margin-top: 9px; font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .11em; }
+    .speaker-note { margin: 10px 0 14px; color: #b8b8c0; font-size: .75rem; line-height: 1.58; flex: 1; }
+    .speaker-links { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.08); }
+    .speaker-link {
+      font-size: .68rem; font-weight: 700; letter-spacing: .04em;
+      color: #e4e4e8; padding: 5px 8px; background: var(--surface);
+      border: 1px solid rgba(255,255,255,.12);
+      transition: border-color .2s ease, color .2s ease, background .2s ease;
+    }
+    .speaker-link:hover { border-color: var(--red); color: #fff; background: rgba(230,43,30,.18); }
+
+    /* Geçmiş Konuşmacılar - aynı tasarım, daha küçük kartlar */
+    .past-speakers { margin-top: 28px; }
+    .past-speakers-grid {
       display: grid;
-      gap: .75rem;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+      padding-top: 18px;
+    }
+    .speaker-card--compact .speaker-photo { aspect-ratio: 1 / 1; }
+    .speaker-card--compact .speaker-initials { font-size: 2.6rem; }
+    .speaker-card--compact .speaker-index { top: 8px; left: 8px; padding: 2px 6px; font-size: .56rem; }
+    .speaker-card--compact .speaker-info { padding: 11px 10px 12px; }
+    .speaker-card--compact .speaker-name { min-height: 36px; font-size: 1.05rem; line-height: 1; }
+    .speaker-card--compact .speaker-role { margin-top: 6px; font-size: .58rem; letter-spacing: .08em; }
+    .speaker-card--compact .speaker-note { margin: 6px 0 10px; font-size: .68rem; line-height: 1.4; }
+    .speaker-card--compact .speaker-links { gap: 5px; padding-top: 8px; }
+    .speaker-card--compact .speaker-link { font-size: .6rem; padding: 3px 6px; }
+
+    /* Program */
+    .program-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 60px; align-items: start; }
+    .program-date { background: var(--red); padding: 30px; min-height: 250px; display: flex; flex-direction: column; justify-content: space-between; }
+    .program-date small { font-size: .72rem; letter-spacing: .17em; font-weight: 800; }
+    .program-date strong { display: block; font-family: "Barlow Condensed", sans-serif; font-size: clamp(4rem, 8vw, 7rem); line-height: .8; text-transform: uppercase; }
+    .program-date span { font-weight: 700; font-size: .85rem; }
+    .program-placeholder { border-top: 1px solid var(--line); padding: 24px 0; }
+    .program-placeholder:last-child { border-bottom: 1px solid var(--line); }
+    .program-placeholder h3 { margin: 0 0 8px; font-family: "Barlow Condensed", sans-serif; font-size: 2rem; text-transform: uppercase; }
+    .program-placeholder p { margin: 0 0 12px; color: var(--muted); }
+
+    /* Geçen Seneden Kareler - Fotoğraf Boyutlarına Göre Kolaj */
+    .collage-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 16px;
+      align-items: stretch;
+    }
+    .collage-card {
+      position: relative;
+      margin: 0;
+      overflow: hidden;
+      background: linear-gradient(145deg, #22222a, #0d0d11);
+      border: 1px solid rgba(230,43,30,.55);
+      box-shadow: 0 14px 30px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.12);
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+    .collage-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--red);
+      box-shadow: 0 18px 36px rgba(230,43,30,.2), inset 0 0 0 1px rgba(255,255,255,.24);
+    }
+    .collage-card::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border: 1px solid rgba(230,43,30,.32);
+      z-index: 2;
+      pointer-events: none;
+    }
+    .collage-card::after {
+      content: "";
+      position: absolute;
+      inset: 42% 0 0;
+      background: linear-gradient(transparent, rgba(9,9,11,.88));
+      z-index: 1;
+      pointer-events: none;
+    }
+    .collage-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: .9;
+      transition: transform .45s ease, opacity .3s ease;
+    }
+    .collage-card:hover img {
+      transform: scale(1.04);
+      opacity: 1;
+    }
+    .collage-card--portrait {
+      grid-column: span 4;
+      aspect-ratio: 3 / 4;
+    }
+    .collage-card--landscape {
+      grid-column: span 6;
+      aspect-ratio: 16 / 9;
+    }
+    .collage-card--portrait img { object-position: center 20%; }
+    .collage-card--landscape img { object-position: center 25%; }
+
+    .collage-caption {
+      position: absolute;
+      z-index: 3;
+      left: 18px;
+      right: 18px;
+      bottom: 16px;
+      padding-left: 10px;
+      border-left: 2px solid var(--red);
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .collage-caption small {
+      display: block;
+      margin-bottom: 4px;
+      font-family: Inter, sans-serif;
+      font-size: .62rem;
+      letter-spacing: .16em;
+      color: #ddd;
     }
 
-    .team-pill {
-      background: #131318;
-      color: #cfd2d8;
-      border-radius: 999px;
-      padding: .6rem .75rem;
-      text-align: center;
-      font-size: .95rem;
-      font-weight: 500;
+    /* Kadro - Sade İsimler */
+    .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .team-card { padding: 24px; background: var(--surface); border: 1px solid var(--line); }
+    .team-card h3 { margin: 0 0 18px; color: var(--red); font-family: "Barlow Condensed", sans-serif; font-size: 1.55rem; text-transform: uppercase; }
+    .team-people { display: grid; grid-template-columns: 1fr; gap: 8px; }
+    .team-people--two { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 10px; }
+
+    .team-person {
+      padding: 11px 14px;
+      background: var(--surface-2);
+      color: #e7e7eb;
+      font-size: .88rem;
+      border-left: 2px solid #55555e;
+      transition: border-color .2s ease, background .2s ease;
     }
+    .team-person:hover { border-left-color: var(--red); background: #1d1d24; }
+    .team-person.lead { border-left: 3px solid var(--red); font-weight: 800; }
 
-    .sponsor-logo {
-      max-width: 150px;
-      height: auto;
-      filter: grayscale(100%) opacity(0.8);
-      transition: all 0.3s ease;
+    .archive-accordion { margin-top: 22px; border: 1px solid var(--line); background: #101014; }
+    .archive-accordion summary { list-style: none; cursor: pointer; padding: 20px 24px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; }
+    .archive-accordion summary::-webkit-details-marker { display: none; }
+    .archive-accordion summary span { color: var(--red); font-size: 1.6rem; font-weight: 400; transition: transform .2s ease; }
+    .archive-accordion[open] summary span { transform: rotate(45deg); }
+    .archive-content { padding: 0 24px 24px; border-top: 1px solid var(--line); }
+    .archive-columns { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 30px; padding-top: 18px; }
+    .archive-columns h4 { margin: 0 0 7px; color: var(--red); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+    .archive-columns p { margin: 0; color: var(--muted); font-size: .85rem; }
+
+    /* SSS */
+    .faq-layout { display: grid; grid-template-columns: .65fr 1.35fr; gap: 70px; }
+    .faq-aside { position: sticky; top: 120px; align-self: start; }
+    .faq-aside p { color: var(--muted); margin-bottom: 20px; }
+    .faq-links { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; font-size: .84rem; }
+    .faq-list { border-top: 1px solid var(--line); }
+    .faq-item { border-bottom: 1px solid var(--line); }
+    .faq-item summary { list-style: none; cursor: pointer; position: relative; padding: 23px 45px 23px 0; font-weight: 700; font-size: 1rem; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; position: absolute; right: 5px; top: 17px; color: var(--red); font-size: 1.8rem; font-weight: 400; transition: transform .2s ease; }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-answer { color: var(--muted); max-width: 720px; padding: 0 35px 23px 0; font-size: .9rem; }
+    .faq-answer a { color: #fff; text-decoration: underline; text-decoration-color: var(--red); text-underline-offset: 4px; }
+    .faq-answer a:hover { color: var(--red); }
+
+    /* İletişim - Kısa ve Öz */
+    .contact-section { padding-bottom: 72px; }
+    .join-panel { position: relative; overflow: hidden; padding: clamp(30px, 6vw, 70px); background: var(--red); color: #fff; }
+    .join-panel::after {
+      content: ""; position: absolute; width: 36%; height: 160%; right: 5%; top: -25%;
+      transform: skewX(-25deg); border-left: 2px solid rgba(255,255,255,.22); background: rgba(0,0,0,.08);
     }
+    .join-content { position: relative; z-index: 1; max-width: 760px; }
+    .join-content .eyebrow { color: rgba(255,255,255,.85); }
+    .join-content .eyebrow::before { background: #fff; }
+    .join-title { margin: 16px 0; font-family: "Barlow Condensed", sans-serif; font-size: clamp(3.5rem, 8vw, 7.4rem); line-height: .85; font-weight: 900; text-transform: uppercase; }
+    .join-content p { max-width: 580px; color: rgba(255,255,255,.9); }
+    .join-panel .button { background: #09090b; border-color: #09090b; }
+    .join-panel .button:hover { background: #fff; color: #09090b; border-color: #fff; }
 
-    .sponsor-logo:hover {
-      filter: grayscale(0%) opacity(1);
+    .contact-bottom { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+    .contact-item { border-top: 1px solid var(--line); padding-top: 14px; }
+    .contact-item small { display: block; color: var(--muted); font-size: .68rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .contact-item a, .contact-item span { display: inline-block; margin-top: 6px; font-size: .92rem; font-weight: 700; }
+    .contact-item a:hover { color: var(--red); }
+
+    /* Footer - Kısa ve Öz */
+    .site-footer { padding: 24px 0; border-top: 1px solid var(--line); color: #85858e; font-size: .74rem; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-brand { display: inline-flex; align-items: center; gap: 6px; font-size: 1.05rem; }
+    .footer-note { text-align: right; }
+
+    .back-top {
+      position: fixed; right: 22px; bottom: 22px; width: 44px; height: 44px;
+      display: grid; place-items: center; background: var(--red); color: #fff; z-index: 50;
+      opacity: 0; pointer-events: none; transform: translateY(10px); transition: .2s ease;
     }
+    .back-top.visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
+    .back-top svg { width: 18px; height: 18px; }
 
-    .footer {
-      border-top: 1px solid #1f1f24;
-      padding: 40px 0;
-      color: var(--text-muted);
+    [data-reveal] { opacity: 0; transform: translateY(22px); transition: opacity .65s ease, transform .65s ease; }
+    [data-reveal].revealed { opacity: 1; transform: none; }
+    :focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+    @media (max-width: 1120px) {
+      .past-speakers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     }
-
-    .muted { color: var(--text-muted); }
-    .divider { height: 1px; background: #1f1f24; width: 100%; }
-
-    @media (max-width: 576px) {
-      .speaker-card { grid-template-columns: 90px 1fr; }
-      .speaker-img { width: 90px; height: 90px; }
+    @media (max-width: 1050px) {
+      .nav-links { gap: 12px; }
+      .nav-links a { font-size: .69rem; }
+      .speakers-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .speaker-name { min-height: 0; }
+      .team-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 800px) {
+      :root { --nav-height: 70px; }
+      .container { width: min(var(--max), calc(100% - 36px)); }
+      .section { padding: 82px 0; }
+      .menu-toggle { display: grid; place-items: center; }
+      .nav-cta { margin-left: auto; }
+      .nav-links {
+        position: fixed;
+        inset: var(--nav-height) 0 0;
+        padding: 28px 28px 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background-color: #09090b;
+        background-image:
+          radial-gradient(circle at 85% 12%, rgba(230, 43, 30, 0.16), transparent 45%),
+          linear-gradient(180deg, #0c0c10 0%, #09090b 100%);
+        border-top: 1px solid rgba(230, 43, 30, 0.35);
+        z-index: 99;
+        overflow-y: auto;
+        transform: translateX(100%);
+        transition: transform .3s ease;
+      }
+      .nav-links.open { transform: translateX(0); }
+      .nav-links a { padding: 17px 0; border-bottom: 1px solid var(--line); font-size: 1rem; color: #f7f7f5; }
+      .hero { min-height: 820px; padding-top: calc(var(--nav-height) + 78px); }
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      .hero-title { font-size: clamp(5.2rem, 17vw, 8.4rem); }
+      .hero-side { max-width: 430px; }
+      .program-grid, .faq-layout { grid-template-columns: 1fr; }
+      .faq-aside { position: static; }
+      .collage-card--portrait { grid-column: span 6; aspect-ratio: 3 / 4; }
+      .collage-card--landscape { grid-column: span 12; aspect-ratio: 16 / 9; }
+      .contact-bottom { grid-template-columns: 1fr; gap: 16px; }
+    }
+    @media (max-width: 540px) {
+      .container { width: calc(100% - 30px); }
+      .brand { min-width: 0; }
+      .brand-caption { display: none; }
+      .nav-cta { min-height: 38px; padding-inline: 12px; font-size: .62rem; }
+      .hero { min-height: 770px; padding-bottom: 80px; }
+      .hero-title { font-size: clamp(4.6rem, 19vw, 6.5rem); }
+      .hero-subtitle { font-size: .93rem; }
+      .hero-actions .button { width: 100%; }
+      .hero-side { padding-left: 18px; }
+      .section-title { font-size: 3.65rem; }
+      .speakers-grid, .past-speakers-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .speaker-info { padding: 14px 11px 16px; }
+      .speaker-name { font-size: 1.45rem; }
+      .speaker-card--compact .speaker-name { font-size: 1.05rem; }
+      .speaker-note { font-size: .7rem; }
+      .collage-card--portrait { grid-column: span 6; aspect-ratio: 3 / 4; }
+      .collage-card--landscape { grid-column: span 12; aspect-ratio: 16 / 9; }
+      .collage-caption { left: 12px; right: 12px; bottom: 12px; font-size: 1.15rem; }
+      .collage-caption small { font-size: .54rem; }
+      .faq-item summary { font-size: .9rem; }
+      .join-title { font-size: 4.25rem; }
+      .team-grid, .team-people--two, .archive-columns { grid-template-columns: 1fr; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+      .footer-note { text-align: left; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .marquee-track { animation: none; }
+      [data-reveal] { opacity: 1; transform: none; }
     }
   </style>
 </head>
 <body>
+  <div class="page-progress" id="pageProgress" aria-hidden="true"></div>
 
-<nav class="navbar navbar-expand-lg fixed-top">
-  <div class="container">
-    <a class="navbar-brand fw-bold d-flex align-items-center" href="#home">
-      <img src="smalltedx.png" alt="TEDx Logo" style="height:32px; margin-right:8px;">
-    </a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMain">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navMain">
-      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
-        <li class="nav-item"><a class="nav-link" href="#hakkimizda">Hakkımızda</a></li>
-        <li class="nav-item"><a class="nav-link" href="#program">Program</a></li>
-        <li class="nav-item"><a class="nav-link" href="#konusmacilar">Konuşmacılar</a></li>
-        <li class="nav-item"><a class="nav-link" href="#mekan">Mekan</a></li>
-        <li class="nav-item"><a class="nav-link" href="#kadro">Kadro</a></li>
-        <li class="nav-item"><a class="nav-link" href="#iletisim">İletişim</a></li>
-      </ul>
-    </div>
-  </div>
-</nav>
-
-<section id="home" class="hero">
-  <div class="container">
-    <div class="row align-items-center gy-4">
-      <div class="col-lg-7">
-        <div class="d-flex gap-2">
-          <img src="bigtedx.png" alt="TEDx Adana Fen Logo" style="max-width:60%; height:auto;">
-        </div>
-        <h1 class="display-5 fw-bold" 
-            style="color:#e62b1e; margin-left: 45px;">
-          2026
-        </h1>
-      </div>
-
-      <div class="col-lg-5">
-        <div class="card-modern p-4 h-100 d-flex flex-column justify-content-between">
-          <div>
-            <div class="d-flex align-items-center justify-content-between">
-              <span class="section-kicker">Etkinlik Özeti</span>
-              <span class="fw-bold text-white fs-3">Çok Yakında</span>
-            </div>
-            <div class="divider my-3"></div>
-            <div class="row text-center g-3">
-              <div class="col-4">
-                <div class="h4 fw-bold">?</div>
-                <div class="muted">Konuşma</div>
-              </div>
-              <div class="col-4">
-                <div class="h4 fw-bold">1</div>
-                <div class="muted">Sahne</div>
-              </div>
-              <div class="col-4">
-                <div class="h4 fw-bold">∞</div>
-                <div class="muted">İlham</div>
-              </div>
-            </div>
-          </div>
-            <div class="mt-4 d-flex gap-2 justify-content-center">
-              <a href="https://forms.gle/ftp5NkR4hjcYGonB7" target="_blank" class="btn btn-brand btn-lg px-4">Biletini Al</a>
-              <a href="#konusmacilar" class="btn btn-outline-light btn-lg px-4">Geçmiş Etkinlik</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-  
-<section id="hakkimizda" class="section">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-10">
-        <div class="d-flex align-items-center gap-3 mb-2">
-          <span class="section-kicker">Hakkımızda</span>
-          <a href="https://www.ted.com/tedx/events/63622" target="_blank" class="badge text-bg-dark border text-decoration-none">
-            🔗 TEDx Lisans
-          </a>
-        </div>
-        <h2 class="section-title mb-3">Kısa hikayemiz</h2>
-        <div class="row g-3 mt-4">
-          <div class="col-md-6">
-            <div class="card-modern p-4 h-100">
-              <div class="section-kicker mb-2">Hakkımızda</div>
-              <p>Fikir. Dönüşüm. Gelecek.</p>
-              <p>Geçtiğimiz yıl büyük bir coşkuyla ilkini gerçekleştirdiğimiz etkinliğimizin ardından, bu sene <strong>2. kez</strong> Adana Fen Lisesi'nin entelektüel merakını sahneye taşıyoruz.</p>
-              <p>Fikirlerin dönüştürücü gücüne inanan topluluğumuzla, yine düşünce kalıplarını zorlayan, tartışmaya değer ve ilham veren konuşmacıları ağırlayacağız. Bilim, teknoloji ve kişisel gelişime uzanan yelpazemizle ufkunuzu açmaya hazırlanıyoruz.</p>
-            </div>
-          </div>
-          <div class="col-md-6">
-            <div class="card-modern p-4 h-100">
-              <div class="section-kicker mb-2" style="color:#e62b1e;">Kimler İçin?</div>
-              <p>Öğrenmeye, sorgulamaya ve dünyayı farklı açılardan anlamlandırmaya istekli her zihin için. Sınırları aşmak ve yeni fikirlerle tanışmak isteyen herkesi bu dönüştürücü serüvene davet ediyoruz.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="program" class="section">
-  <div class="container">
-    <div class="d-flex align-items-center gap-3 mb-2">
-      <span class="section-kicker">Etkinlik</span>
-      <span class="badge text-bg-dark border">2026</span>
-    </div>
-    <h2 class="section-title mb-4">Program</h2>
-    
-    <div class="alert alert-dark border-danger p-5 text-center card-modern" style="background-color: rgba(230,43,30,0.05);">
-      <h3 class="fw-bold mb-3" style="color: var(--brand-red);">TEDx Adana Fen Lisesi 2026 Yakında Sizlerle!</h3>
-      <p class="fs-5 text-light mb-4">Yeni ilham dolu yolculuğumuzun programı şu an hazırlık aşamasında.</p>
-      <a href="#konusmacilar" class="btn btn-outline-light">Geçmiş Konuşmacılarımıza Göz Atın</a>
-    </div>
-    <!--
-    <div class="row g-4">
-      <div class="col-lg-8 mx-auto">
-        <div class="card-modern p-4 h-100">
-          <div class="timeline opacity-75">
-            <div class="tl-item d-flex justify-content-between">
-              <div class="fw-bold">Kapı Açılış</div>
-              <div class="tl-time">12:30</div>
-            </div>
-            <div class="tl-item d-flex justify-content-between">
-              <div class="fw-bold">Açılış Konuşması</div>
-              <div class="tl-time">13:00 - 13:15</div>
-            </div>
-            <div class="tl-item d-flex justify-content-between">
-              <div class="fw-bold">1. Konuşma - Prof. Dr. Oğuz Yoldaş</div>
-              <div class="tl-time">13:15 - 13:35</div>
-            </div>
-            <div class="tl-item d-flex justify-content-between">
-              <div class="fw-bold">2. Konuşma - Göncü Musa Zeytun</div>
-              <div class="tl-time">13:40 - 14:00</div>
-            </div>
-            <div class="tl-item d-flex justify-content-between">
-              <div class="fw-bold">3. Konuşma - Seda Saygı Aktaş</div>
-              <div class="tl-time">14:05 - 14:25</div>
-            </div>
-            <div class="tl-item d-flex justify-content-between">
-              <div class="fw-bold">-- Ara --</div>
-              <div class="tl-time">14:25 - 15:00</div>
-            </div>
-            <div class="tl-item d-flex justify-content-between">
-              <div class="fw-bold">4. Konuşma - Prof. Dr. Mehmet Birhan Yılmaz</div>
-              <div class="tl-time">15:00 - 15:20</div>
-            </div>
-            <div class="tl-item d-flex justify-content-between">
-              <div class="fw-bold">5. Konuşma - Prof. Dr. Orhan Görgülü</div>
-              <div class="tl-time">15:25 - 15:45</div>
-            </div>
-            <div class="tl-item d-flex justify-content-between">
-              <div class="fw-bold">6. Konuşma - İlker Yörü</div>
-              <div class="tl-time">15:50 - 16:10</div>
-            </div>
-            <div class="tl-item d-flex justify-content-between">
-              <div class="fw-bold">Kapanış</div>
-              <div class="tl-time">16:30</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    -->
-    </div>
-  </div>
-</section>
-  
-<section id="konusmacilar" class="section">
-  <div class="container">
-    <div class="d-flex align-items-center gap-3 mb-2">
-      <span class="section-kicker">Konuşmacılar</span>
-      <span class="badge text-bg-dark border">Geçmiş Konuşmacılar</span>
-    </div>
-    <h2 class="section-title mb-4">Sahnedeki İsimler</h2>
-
-    <div class="alert alert-dark border-secondary mb-5 text-center" style="background-color: rgba(255,255,255,0.02);" role="alert">
-      <h5 class="fw-bold mb-2" style="color: #4d94ff !important;">✨ Sizlere Yeni İlhamlar Arıyoruz!</h5>
-      <p class="mb-0 text-light">Aşağıda yer alan harika isimler geçmiş etkinliğimizden. Ufuk açıcı yepyeni hikayelerle 2026 sahnesinde buluşmak üzere, <strong>çok yakında sizlerle olacağız!</strong></p>
-    </div>
-
-    <div class="row g-3 opacity-75">
-      <div class="col-lg-6">
-        <div class="card-modern speaker-card">
-          <img class="speaker-img" alt="Göncü Musa Zeytun" src="konusmaci1.jpg">
-          <div>
-            <div class="speaker-name">
-              <a href="https://goncumusazeytun.com/" target="_blank" class="link-light text-decoration-none">
-                Göncü Musa Zeytun 🔗
-              </a>
-            </div>
-            <div class="speaker-role">Dostext Yazılım Kurucusu / 1Fikir1Türkiye Organizatörü</div>
-            <p class="speaker-bio mb-0">
-              Yapay zekâ ve ar alanlarında projeler geliştiren Halk'ın girişimcisidir. İşitme engellilerin iletişimini kolaylaştırmayı amaçlayan Dostext yazılımın kurucusu; 1Fikir1Türkiye Organizatörü ve Mentörüdür.
-            </p>
-          </div>
-        </div>
-      </div>
-      
-      <div class="col-lg-6">
-        <div class="card-modern speaker-card">
-          <img class="speaker-img" alt="Prof. Dr. Oğuz Yoldaş" src="konusmaci3.jpg">
-          <div>
-            <div class="speaker-name">
-              <a href="https://www.linkedin.com/in/oğuz-yoldaş" target="_blank" class="link-light text-decoration-none">
-                Prof. Dr. Oğuz Yoldaş 🔗
-              </a>
-            </div>
-            <div class="speaker-role">Çukurova Üniversitesi - Dekan</div>
-            <p class="speaker-bio mb-0">
-               Çukurova Üniversitesi Diş Hekimliği Fakültesi Dekanı olarak bilimsel araştırmaları ve genç hekimlerinin yetişmesini desteklemektedir, aynı zamanda endodonti anabilim dalı başkanıdır.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-6">
-        <div class="card-modern speaker-card">
-          <img class="speaker-img" alt="Seda Saygı Aktaş" src="konusmaci4.jpg">
-          <div>
-            <div class="speaker-name">
-              <a href="https://www.linkedin.com/in/seda-saygi-aktas" target="_blank" class="link-light text-decoration-none">
-                Seda Saygı Aktaş 🔗
-              </a>
-            </div>
-            <div class="speaker-role">A320 Pilotu / Bilgisayar Mühendisi</div>
-            <p class="speaker-bio mb-0">
-              Pegasus Airlines’ta A320 First Officer. Havacılık tutkusunu mühendislik altyapısıyla birleştirerek genç kadın pilotlara ilham veriyor.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-6">
-        <div class="card-modern speaker-card">
-          <img class="speaker-img" alt="İlker Yörü" src="konusmaci5.jpeg">
-          <div>
-            <div class="speaker-name">
-              <a href="https://www.linkedin.com/in/ilker-yoru" target="_blank" class="link-light text-decoration-none">
-                İlker Yörü 🔗
-              </a>
-            </div>
-            <div class="speaker-role">Co-Founder / Bilgisayar Mühendisi</div>
-            <p class="speaker-bio mb-0">
-              Koç Üniversitesi Bilgisayar Mühendisliği & Ekonomi mezunu. 1.2 Milyon Dolar yatırım alan yapay zeka şirketi Mindra’nın kurucu ortağı ve CTO’su. 
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-6">
-        <div class="card-modern speaker-card">
-          <img class="speaker-img" alt="Prof. Dr. Orhan Görgülü" src="konusmaci6.png">
-          <div>
-            <div class="speaker-name">
-              <a href="https://www.linkedin.com/in/orhan-gorgulu" target="_blank" class="link-light text-decoration-none">
-                Prof. Dr. Orhan Görgülü 🔗
-              </a>
-            </div>
-            <div class="speaker-role">KBB Uzmanı</div>
-            <p class="speaker-bio mb-0">
-              Hacettepe Üniversitesi Tıp Fakültesi mezunu.  Adana Şehir Eğitim ve Araştırma Hastanesi’nde profesör olarak KBB alanında hizmet veriyor.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-6">
-        <div class="card-modern speaker-card">
-          <img class="speaker-img" alt="Prof. Dr. Mehmet Birhan Yılmaz" src="konusmaci7.jpg">
-          <div>
-            <div class="speaker-name">
-              <a href="https://tr.linkedin.com/in/mehmet-birhan-yilmaz" target="_blank" class="link-light text-decoration-none">
-                Prof. Dr. Mehmet Birhan Yılmaz 🔗
-              </a>
-            </div>
-            <div class="speaker-role">Profesör Doktor - Rektör Yardımcısı</div>
-            <p class="speaker-bio mb-0">
-               Kalp yetersizliği ve kardiyovasküler hastalıklar alanındaki akademik çalışmalarıyla tanınan bir kardiyoloji profesörüdür. 9 Eylül Üniversitesi'nde Rektör Yardımcılığı yapmaktadır.
-            </p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-  
-<section id="mekan" class="section">
-  <div class="container">
-    <div class="d-flex align-items-center gap-3 mb-2">
-      <span class="section-kicker">Mekan</span>
-      <a href="https://adanafenlisesi.meb.k12.tr/" target="_blank" class="badge text-bg-dark border text-decoration-none">
-        🔗 Adana Fen Lisesi
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#anasayfa" aria-label="TEDx Adana Fen ana sayfa">
+        <span class="tedx-wordmark brand-mark">TED<span class="x-sup">x</span></span>
+        <span class="brand-caption">Adana Fen Lisesi<br>2026 Youth</span>
       </a>
-    </div>
-    <h2 class="section-title mb-4">Adana Fen Lisesi hakkında</h2>
-    <div class="row g-4">
-      <div class="col-lg-8">
-        <div class="card-modern p-4 venue-card h-100">
-          <a href="https://maps.app.goo.gl/g1g6Jt6Vz1H9QG8a8" target="_blank" class="badge rounded-pill mb-2 text-decoration-none">
-            📍 Haritada Görüntüle • Adana
-          </a>
-          <p class="mb-2">
-            Adana Fen Lisesi, taş bina mimarisi ve köklü eğitim geleneğiyle yalnızca bir okul değil; bilimsel merakın, sorgulamanın ve özgün düşüncenin hayat bulduğu bir sahnedir. Ulusal ve uluslararası başarılarla güçlenen bu kültür, TED’in “fikirlerin gücüyle dünyayı dönüştürme” vizyonuyla doğal bir uyum içindedir. TEDx Adana Fen, tarihi dokuyla birleşen genç zihinlerin yenilikçi fikirlerini buluşturarak, ilhamın ve bilginin ışığını geleceğe taşıyan benzersiz bir etkinliktir.
-          </p>
-        </div>
-      </div>
-      <div class="col-lg-4 text-center">
-        <img src="image.png" alt="AFL Logo" class="img-fluid" style="max-width:175px; height:auto;">
-      </div>
-    </div>
-  </div>
-</section>
-  
-<section id="kadro" class="section">
-  <div class="container">
-    <div class="d-flex align-items-center gap-3 mb-2">
-      <span class="section-kicker">Kadro</span>
-      <a href="https://www.ted.com/tedx/events/63622" target="_blank" class="badge text-bg-dark border text-decoration-none">
-        🔗 TEDx Lisans
-      </a>
-    </div>
 
-    <h2 class="section-title mb-4">Organizasyon Ekibi</h2>
+      <nav class="nav-links" id="navLinks" aria-label="Ana menü">
+        <a href="#tema">Tema</a>
+        <a href="#konusmacilar">Konuşmacılar</a>
+        <a href="#program">Program</a>
+        <a href="#galeri">Geçen Seneden Kareler</a>
+        <a href="#kadro">Kadro</a>
+        <a href="#sss">SSS</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
 
-    <div class="row g-4">
-      
-      <div class="col-lg-3 col-md-6">
-        <div class="card-modern p-4 h-100">
-          <div class="team-group-title mb-3">Organizatör</div>
-          <div class="team-list" style="grid-template-columns: 1fr;">
-            <div class="team-pill" style="border: 2px solid #e62b1e;">Mehmet Ulaç Girgin</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-3 col-md-6">
-        <div class="card-modern p-4 h-100">
-          <div class="team-group-title mb-3">Co-Organizatör</div>
-          <div class="team-list" style="grid-template-columns: 1fr;">
-            <div class="team-pill" style="border: 2px solid #3b82f6;">Alper Kırsay</div>
-            <div class="team-pill" style="border: 2px solid #3b82f6;">Oya Pedük</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="col-lg-6 col-md-12">
-        <div class="card-modern p-4 h-100">
-          <div class="team-group-title mb-3">Ana Kadro</div>
-          <div class="team-list" style="grid-template-columns: repeat(2, 1fr);">
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff; grid-column: span 2;">
-              Ali Bera Mert
-            </div>
-          
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff;">
-              Kuzey Çelik
-            </div>
-          
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff;">
-              Duru Körkün
-            </div>
-          
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff;">
-              Melek Su Kara
-            </div>
-          
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff;">
-              Öykü Dağ
-            </div>
-          
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff;">
-              Nehir İmeci
-            </div>
-          
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff;">
-              Alisa Ece Arabacı
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="text-center mt-5">
-      <button class="btn btn-outline-secondary px-4 py-2" type="button" data-bs-toggle="collapse" data-bs-target="#eskiKadroAlani" aria-expanded="false" aria-controls="eskiKadroAlani">
-        Geçmiş Kadroyu Görüntüle
+      <a class="nav-cta" href="https://forms.gle/ftp5NkR4hjcYGonB7" target="_blank" rel="noopener">Biletini Al <span aria-hidden="true">↗</span></a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
     </div>
+  </header>
 
-    <div class="collapse mt-4" id="eskiKadroAlani">
-      <div class="divider my-4"></div>
-      <h3 class="section-title mb-4 fs-4 text-center" style="color: var(--text-muted);">Geçmiş Organizasyon Ekibi</h3>
-      
-      <div class="row g-4 opacity-75">
-        <div class="col-lg-3 col-md-6">
-          <div class="card-modern p-4 h-100">
-            <div class="team-group-title mb-3">Organizatör</div>
-            <div class="team-list" style="grid-template-columns: 1fr;">
-              <div class="team-pill" style="border: 2px solid #e62b1e;">Alya Erteni</div>
-            </div>
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="anasayfa">
+      <div class="container hero-grid">
+        <div data-reveal>
+          <div class="hero-kicker"><span class="tedx-wordmark">TED<span class="x-sup">x</span></span> Adana Fen Lisesi · Youth 2026</div>
+          <h1 class="hero-title"><span>Başarının</span><span class="red">Anatomisi.</span></h1>
+          <p class="hero-subtitle">Başarıyı yalnızca sonuçlarla değil; merak, emek, dönüşüm ve öğrenme yolculuğuyla yeniden düşünmeye davetlisiniz.</p>
+          <div class="hero-actions">
+            <a class="button" href="https://forms.gle/ftp5NkR4hjcYGonB7" target="_blank" rel="noopener">Katılım Formu <span aria-hidden="true">↗</span></a>
+            <a class="button button-outline" href="#konusmacilar">Konuşmacıları Keşfet <span aria-hidden="true">↓</span></a>
           </div>
         </div>
-        
-        <div class="col-lg-3 col-md-6">
-          <div class="card-modern p-4 h-100">
-            <div class="team-group-title mb-3">Co-Organizatör</div>
-            <div class="team-list" style="grid-template-columns: 1fr;">
-              <div class="team-pill" style="border: 2px solid #3b82f6;">Ömer Raif Özoğlu</div>
-            </div>
+
+        <aside class="hero-side" data-reveal>
+          <div class="hero-side-label">Takvimine not et</div>
+          <div class="hero-date">27 Aralık 2026</div>
+          <div class="hero-place">Saat<strong>14.00</strong></div>
+          <div class="hero-place" style="margin-top:16px">
+            Mekân<strong>Mekân ile ilgili bilgiler paylaşılacak</strong>
           </div>
-        </div>
-        
-        <div class="col-lg-6 col-md-12">
-          <div class="card-modern p-4 h-100">
-          <div class="team-list" style="grid-template-columns: repeat(2, 1fr);">
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff; grid-column: span 2;">
-              Mehmet Ulaç Girgin
-            </div>
-          
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff;">
-              Alper Kırsay
-            </div>
-          
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff;">
-              Sude Söğütlü
-            </div>
-          
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff;">
-              Ali Bera Mert
-            </div>
-          
-            <div class="team-pill" style="border: 2px solid var(--brand-yellow); color: #ffffff;">
-              Yusuf Tuna Ceylan
-            </div>
-          </div>
-        </div>
+        </aside>
       </div>
-      <div class="mt-4 text-center opacity-75">
-        <h5 class="text-white fw-bold mb-2">Genel Kadro</h5>
-        <p class="muted">
-          Zehra Çaldır - Elif Su Özdemir - Umut Devrim Deveci - Kuzey Çelik - Yusuf Batuhan Gül - İkra Nur Aydın - Sena Önerden - Duru Hirasu Körkün - Buğlem Nisan Ekinci - Yavuz Emin Kaya - Berat Hüseyin Güllü
-        </p>
+    </section>
+
+    <!-- Kayan Kırmızı Şerit -->
+    <div class="marquee-strip" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>FİKİR. DÖNÜŞÜM. GELECEK.</span><b>×</b>
+          <span>BAŞARININ ANATOMİSİ</span><b>×</b>
+          <span>27 ARALIK 2026</span><b>×</b>
+          <span><span class="tedx-wordmark tedx-wordmark--white">TED<span class="x-sup">x</span></span> ADANA FEN</span><b>×</b>
+        </div>
+        <div class="marquee-group">
+          <span>FİKİR. DÖNÜŞÜM. GELECEK.</span><b>×</b>
+          <span>BAŞARININ ANATOMİSİ</span><b>×</b>
+          <span>27 ARALIK 2026</span><b>×</b>
+          <span><span class="tedx-wordmark tedx-wordmark--white">TED<span class="x-sup">x</span></span> ADANA FEN</span><b>×</b>
+        </div>
       </div>
     </div>
-  </div>
-</section>
-  
-<section id="iletisim" class="section">
-  <div class="container">
-    <div class="d-flex align-items-center gap-3 mb-2">
-      <span class="section-kicker">İletişim & Konum</span>
-      <span class="badge text-bg-dark border">Bize Ulaşın</span>
-    </div>
-    <h2 class="section-title mb-4">Ağımıza Katılın</h2>
 
-    <div class="row g-4">
-      <div class="col-lg-6">
-        <div class="card-modern p-4 h-100">
-          <div class="mb-2 fw-bold text-white">✉️ E‑posta</div>
-          <a class="link-light text-decoration-none" href="mailto:tedxadanafen@gmail.com">tedxadanafen@gmail.com</a>
-          
-          <div class="divider my-3"></div>
-          
-          <div class="mb-2 fw-bold text-white">📸 Instagram</div>
-          <a class="link-light text-decoration-none d-flex align-items-center gap-2" href="https://instagram.com/tedxadanafen" target="_blank">
-            <span>@tedxadanafen</span> <span class="badge bg-danger rounded-pill">Takip Et</span>
-          </a>
+    <!-- Tema & Mekân -->
+    <section class="section" id="tema">
+      <div class="container">
+        <div class="about-copy" data-reveal>
+          <span class="eyebrow">2026 ana teması & mekân</span>
+          <h2 class="section-title">Başarının <span class="accent">Anatomisi</span></h2>
+          <p>Başarıyı çoğu zaman unvanlar, dereceler ve ödüller üzerinden tanımlıyoruz. Peki başarı gerçekten yalnızca ulaşılan sonuç mudur? Yoksa merak etmek, denemek, yanılmak, öğrenmek ve yeniden başlamak da bu hikâyenin bir parçası mıdır?</p>
+          <div class="about-question">“Başarıyı oluşturan parçalar neler?”</div>
+          <p>TEDx Adana Fen Lisesi 2026'da farklı alanlardan konuşmacılarla başarının farklı tanımlarını, düşünce biçimlerini ve dönüşüm süreçlerini birlikte keşfedeceğiz.</p>
 
-          <div class="divider my-3"></div>
+          <div class="venue-notice">
+            <strong>Mekân Bilgisi:</strong> Etkinlik mekânı bu yıl Adana Fen Lisesi olmayacaktır; <strong>mekân ile ilgili bilgiler paylaşılacaktır</strong>.
+          </div>
 
-          <div class="mb-2 fw-bold text-white">📍 Etkinlik Konumu</div>
-          <a class="link-light text-decoration-none" href="https://maps.app.goo.gl/mnhdArtaWfc98HgV6" target="_blank">
-            Adana Fen Lisesi (Haritada Aç 🔗)
-          </a>
+          <div class="about-links">
+            <a class="button button-outline button-sm" href="https://www.ted.com/tedx/events/63622" target="_blank" rel="noopener">TEDx Etkinlik Kaydı ↗</a>
+            <a class="button button-outline button-sm" href="https://instagram.com/tedxadanafen" target="_blank" rel="noopener">Mekân Duyuruları (@tedxadanafen) ↗</a>
+          </div>
         </div>
       </div>
-      
-      <div class="col-lg-6">
-        <div class="card-modern p-4 h-100 d-flex flex-column justify-content-between">
+    </section>
+
+    <!-- Konuşmacılar -->
+    <section class="section speakers-section" id="konusmacilar">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">TEDx Adana Fen 2026</span>
+          <h2 class="section-title">Bu yılın <span class="accent">konuşmacıları.</span></h2>
+          <p class="section-intro">Başarıya farklı pencerelerden bakan beş değerli isim, fikirlerini TEDx sahnesinde paylaşacak.</p>
+          <div class="red-rule"></div>
+        </div>
+
+        <div class="speakers-grid">
+          <article class="speaker-card" data-reveal>
+            <div class="speaker-photo">
+              <span class="speaker-initials">HM</span>
+              <span class="speaker-index">01 / 05</span>
+              <img src="images/hasan-mandal.jpg" alt="Prof. Dr. Hasan Mandal" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Prof. Dr.<br>Hasan Mandal</h3>
+              <div class="speaker-role">İTÜ Rektörü · Akademisyen</div>
+              <p class="speaker-note">ODTÜ Metalurji Mühendisliği mezunu ve doktorasını Newcastle Üniversitesi'nde tamamladı. Seramik ve malzeme bilimi alanındaki çalışmalarıyla TÜBA ve Avrupa Akademisi üyeliklerine seçildi; TÜBİTAK Başkanlığı ve YÖK üyeliği görevlerinin ardından İstanbul Teknik Üniversitesi Rektörü olarak görev yapıyor.</p>
+              <div class="speaker-links">
+                <a class="speaker-link" href="https://www.linkedin.com/search/results/all/?keywords=Hasan%20Mandal" target="_blank" rel="noopener">LinkedIn ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="speaker-card" data-reveal>
+            <div class="speaker-photo">
+              <span class="speaker-initials">İA</span>
+              <span class="speaker-index">02 / 05</span>
+              <img src="images/irsadi-aksun.jpg" alt="Prof. Dr. İrşadi Aksun" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Prof. Dr.<br>İrşadi Aksun</h3>
+              <div class="speaker-role">Akademisyen · Rektör Yardımcısı</div>
+              <p class="speaker-note">Lisans ve yüksek lisansını ODTÜ'de, doktorasını University of Illinois at Urbana-Champaign'de elektrik ve bilgisayar mühendisliği alanında tamamladı. Hesaplamalı elektromanyetik, optik ve antenler üzerine araştırmalarıyla TÜBİTAK Bilim Ödülü ve TÜBA Asli Üyeliği'ne layık görüldü; Özyeğin Üniversitesi'nde Araştırma, İnovasyon ve Etkiden Sorumlu Rektör Yardımcısı olarak görev yapıyor.</p>
+              <div class="speaker-links">
+                <a class="speaker-link" href="https://www.linkedin.com/search/results/all/?keywords=%C4%B0r%C5%9Fadi%20Aksun" target="_blank" rel="noopener">LinkedIn ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="speaker-card" data-reveal>
+            <div class="speaker-photo">
+              <span class="speaker-initials">GM</span>
+              <span class="speaker-index">03 / 05</span>
+              <img src="images/gokhan-mutlay.jpg" alt="Gökhan Mutlay" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Gökhan<br>Mutlay</h3>
+              <div class="speaker-role">Eğitim Girişimcisi · İçerik Üreticisi</div>
+              <p class="speaker-note">Turizm, organizasyon, medya, eğitim teknolojileri ve yapay zekâ yetkinliklerinin yaygınlaştırılması alanlarında projeler üreten eğitim girişimcisi ve konuşmacı. Acunmedya Akademi'nin kurucuları arasında yer aldı ve deneyim müzeleri için konsept ile içerik direktörlüğü çalışmaları yürüttü.</p>
+              <div class="speaker-links">
+                <a class="speaker-link" href="https://www.linkedin.com/search/results/all/?keywords=G%C3%B6khan%20Mutlay" target="_blank" rel="noopener">LinkedIn ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="speaker-card" data-reveal>
+            <div class="speaker-photo">
+              <span class="speaker-initials">AB</span>
+              <span class="speaker-index">04 / 05</span>
+              <img src="images/ali-bacaksizlar.jpg" alt="Ali Bacaksızlar" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Ali<br>Bacaksızlar</h3>
+              <div class="speaker-role">Girişimci · İş Dünyası</div>
+              <p class="speaker-note">Fikirlerin sahada karşılık bulma süreci, operasyonel dayanıklılık, karar alma pratikleri ve uzun soluklu değer üretme yolculuğu üzerine deneyimlerini sahneye taşıyor.</p>
+              <div class="speaker-links">
+                <a class="speaker-link" href="https://www.linkedin.com/search/results/all/?keywords=Ali%20Bacaks%C4%B1zlar" target="_blank" rel="noopener">LinkedIn ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="speaker-card" data-reveal>
+            <div class="speaker-photo">
+              <span class="speaker-initials">PC</span>
+              <span class="speaker-index">05 / 05</span>
+              <img src="images/pinar-caymaz.jpg" alt="Pınar Caymaz" loading="lazy" onerror="this.style.display='none'">
+            </div>
+            <div class="speaker-info">
+              <h3 class="speaker-name">Pınar<br>Caymaz</h3>
+              <div class="speaker-role">İnsan Kaynakları & Liderlik</div>
+              <p class="speaker-note">Kurumsal dönüşüm, yetenek gelişimi ve insan odaklı liderlik alanlarındaki yöneticilik deneyimiyle tanınıyor; LEAD Network bünyesinde yer aldı ve insan kaynakları liderliği alanında öne çıkan isimler arasında gösterildi.</p>
+              <div class="speaker-links">
+                <a class="speaker-link" href="https://www.linkedin.com/search/results/all/?keywords=P%C4%B1nar%20Caymaz" target="_blank" rel="noopener">LinkedIn ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Geçmiş Konuşmacılar -->
+        <details class="archive-accordion past-speakers" data-reveal>
+          <summary>Geçmiş konuşmacıları görüntüle (2025) <span>+</span></summary>
+          <div class="archive-content">
+            <div class="past-speakers-grid">
+              <article class="speaker-card speaker-card--compact">
+                <div class="speaker-photo">
+                  <span class="speaker-initials">GM</span>
+                  <span class="speaker-index">2025 · 01</span>
+                  <img src="konusmaci1.jpg" alt="Göncü Musa Zeytun" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="speaker-info">
+                  <h4 class="speaker-name">Göncü Musa<br>Zeytun</h4>
+                  <div class="speaker-role">Dostext / 1Fikir1Türkiye</div>
+                  <p class="speaker-note">Yapay zekâ ve erişilebilir iletişim projeleri.</p>
+                  <div class="speaker-links">
+                    <a class="speaker-link" href="https://goncumusazeytun.com/" target="_blank" rel="noopener">Web ↗</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="speaker-card speaker-card--compact">
+                <div class="speaker-photo">
+                  <span class="speaker-initials">OY</span>
+                  <span class="speaker-index">2025 · 02</span>
+                  <img src="konusmaci3.jpg" alt="Prof. Dr. Oğuz Yoldaş" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="speaker-info">
+                  <h4 class="speaker-name">Prof. Dr.<br>Oğuz Yoldaş</h4>
+                  <div class="speaker-role">Akademisyen</div>
+                  <p class="speaker-note">Bilimsel araştırma ve hekimlik yolculuğu.</p>
+                  <div class="speaker-links">
+                    <a class="speaker-link" href="https://www.linkedin.com/in/o%C4%9Fuz-yolda%C5%9F" target="_blank" rel="noopener">LinkedIn ↗</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="speaker-card speaker-card--compact">
+                <div class="speaker-photo">
+                  <span class="speaker-initials">SA</span>
+                  <span class="speaker-index">2025 · 03</span>
+                  <img src="konusmaci4.jpg" alt="Seda Saygı Aktaş" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="speaker-info">
+                  <h4 class="speaker-name">Seda Saygı<br>Aktaş</h4>
+                  <div class="speaker-role">A320 Pilot / Müh.</div>
+                  <p class="speaker-note">Havacılık ve mühendislik kesişimi.</p>
+                  <div class="speaker-links">
+                    <a class="speaker-link" href="https://www.linkedin.com/in/seda-saygi-aktas" target="_blank" rel="noopener">LinkedIn ↗</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="speaker-card speaker-card--compact">
+                <div class="speaker-photo">
+                  <span class="speaker-initials">İY</span>
+                  <span class="speaker-index">2025 · 04</span>
+                  <img src="konusmaci5.jpeg" alt="İlker Yörü" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="speaker-info">
+                  <h4 class="speaker-name">İlker<br>Yörü</h4>
+                  <div class="speaker-role">Mindra Co-Founder</div>
+                  <p class="speaker-note">Yapay zekâ girişimciliği ve teknoloji.</p>
+                  <div class="speaker-links">
+                    <a class="speaker-link" href="https://www.linkedin.com/in/ilker-yoru" target="_blank" rel="noopener">LinkedIn ↗</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="speaker-card speaker-card--compact">
+                <div class="speaker-photo">
+                  <span class="speaker-initials">OG</span>
+                  <span class="speaker-index">2025 · 05</span>
+                  <img src="konusmaci6.png" alt="Prof. Dr. Orhan Görgülü" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="speaker-info">
+                  <h4 class="speaker-name">Prof. Dr.<br>Orhan Görgülü</h4>
+                  <div class="speaker-role">KBB Uzmanı</div>
+                  <p class="speaker-note">Klinik pratik ve mesleki deneyim.</p>
+                  <div class="speaker-links">
+                    <a class="speaker-link" href="https://www.linkedin.com/in/orhan-gorgulu" target="_blank" rel="noopener">LinkedIn ↗</a>
+                  </div>
+                </div>
+              </article>
+
+              <article class="speaker-card speaker-card--compact">
+                <div class="speaker-photo">
+                  <span class="speaker-initials">MY</span>
+                  <span class="speaker-index">2025 · 06</span>
+                  <img src="konusmaci7.jpg" alt="Prof. Dr. Mehmet Birhan Yılmaz" loading="lazy" onerror="this.style.display='none'">
+                </div>
+                <div class="speaker-info">
+                  <h4 class="speaker-name">Prof. Dr.<br>M. Birhan Yılmaz</h4>
+                  <div class="speaker-role">Kardiyoloji Prof.</div>
+                  <p class="speaker-note">Kardiyovasküler araştırmalar ve akademi.</p>
+                  <div class="speaker-links">
+                    <a class="speaker-link" href="https://tr.linkedin.com/in/mehmet-birhan-yilmaz" target="_blank" rel="noopener">LinkedIn ↗</a>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Program -->
+    <section class="section" id="program">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Etkinlik akışı</span>
+          <h2 class="section-title">Birlikte düşünmeye <span class="accent">hazır mısın?</span></h2>
+          <p class="section-intro">Konuşmalar, fikirler ve ilham verici karşılaşmalarla dolu bir gün. Ayrıntılı program kesinleştiğinde bu alanda yayımlanacaktır.</p>
+        </div>
+
+        <div class="program-grid" data-reveal>
+          <div class="program-date">
+            <small>TAKVİMİNE EKLE</small>
+            <strong>27<br>Aralık</strong>
+            <span>2026 · 14.00</span>
+          </div>
           <div>
-            <div class="section-kicker mb-2">Önemli Not</div>
-            <p class="mb-4 muted">
-              Basın ve iş birlikleri için e‑posta üzerinden konu başlığını net bir şekilde belirtmeniz yanıt süremizi hızlandıracaktır. Bilet satışı ve kayıtlar için ayrıca iletişime geçmeniz veya duyuruları beklemeniz gerekmektedir.
-            </p>
-          </div>
-          
-          <div class="mt-auto">
-            <div class="section-kicker mb-3">Ana Sponsorumuz</div>
-            <div class="d-flex align-items-center gap-3">
-              <a href="https://www.sudiseafood.com/" target="_blank" 
-                 style="border: 2px solid #e62b1e; padding: 8px; border-radius: 8px; display: inline-block;">
-                <img src="sponsor.png" alt="Sponsor Logosu" 
-                     class="img-fluid" 
-                     style="max-height: 60px; height: auto;">
-              </a>
-              <span class="text-muted small">Sponsor olmak ve detaylı bilgi almak için bizimle iletişime geçebilirsiniz.</span>
+            <div class="program-placeholder">
+              <h3>Program yakında açıklanacak.</h3>
+              <p>Kapı açılışı, konuşma saatleri, ara ve kapanış bilgileri etkinlik akışı netleştiğinde burada ve <a class="inline-link" href="https://instagram.com/tedxadanafen" target="_blank" rel="noopener">@tedxadanafen</a> hesabında paylaşılacaktır.</p>
+              <a class="button button-outline button-sm" href="https://forms.gle/ftp5NkR4hjcYGonB7" target="_blank" rel="noopener">Katılım Formuna Git ↗</a>
+            </div>
+            <div class="program-placeholder">
+              <h3>Mekân ile ilgili bilgiler paylaşılacak</h3>
+              <p>Etkinlik mekânı kesinleştiğinde detaylar ve ulaşım bilgileri bu alanda ve resmi duyuru kanallarımızda paylaşılacaktır.</p>
+              <a class="button button-outline button-sm" href="https://instagram.com/tedxadanafen" target="_blank" rel="noopener">Duyuruları Takip Et ↗</a>
             </div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Geçen Seneden Kareler - Fotoğraf Boyutlarına Göre Kolaj -->
+    <section class="section gallery-section" id="galeri">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">Birlikte yaşadık</span>
+          <h2 class="section-title">Geçen seneden <span class="accent">kareler.</span></h2>
+          <p class="section-intro">Geçen yılki etkinlikten sahne, hazırlık ve salon anlarını fotoğrafların gerçek kadraj boyutlarına göre bir araya getirdik.</p>
+          <div class="red-rule"></div>
+        </div>
+
+        <div class="collage-grid">
+          <figure class="collage-card collage-card--portrait" data-reveal>
+            <img src="15322.jpg" alt="Etkinlik girişi ve ekip koordinasyonu" loading="lazy">
+            <figcaption class="collage-caption"><small>01 / KARŞILAMA</small>Ekip ve konuk akışı</figcaption>
+          </figure>
+
+          <figure class="collage-card collage-card--portrait" data-reveal>
+            <img src="15326.jpg" alt="Sahne arka planı ve ışık kurulumu" loading="lazy">
+            <figcaption class="collage-caption"><small>02 / HAZIRLIK</small>Sahne ve ışık kurulumu</figcaption>
+          </figure>
+
+          <figure class="collage-card collage-card--portrait" data-reveal>
+            <img src="15325.jpg" alt="Etkinlik öncesi ekip toplantısı" loading="lazy">
+            <figcaption class="collage-caption"><small>03 / KOORDİNASYON</small>Sahne öncesi brifing</figcaption>
+          </figure>
+
+          <figure class="collage-card collage-card--landscape" data-reveal>
+            <img src="15324.jpg" alt="Salonda dinleyiciler ve konuşmalar" loading="lazy">
+            <figcaption class="collage-caption"><small>04 / SALON</small>Fikirleri dinleyen topluluk</figcaption>
+          </figure>
+
+          <figure class="collage-card collage-card--landscape" data-reveal>
+            <img src="15323.jpg" alt="Konuşmacı sahne sunumu" loading="lazy">
+            <figcaption class="collage-caption"><small>05 / SAHNE</small>Sahnedeki anlatı</figcaption>
+          </figure>
+
+          <figure class="collage-card collage-card--landscape" data-reveal>
+            <img src="15330.jpg" alt="Rota değiştirilebilir sunumu ve sahne anı" loading="lazy">
+            <figcaption class="collage-caption"><small>06 / DÖNÜŞÜM</small>Yeni rotalar ve ilham</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kadro -->
+    <section class="section" id="kadro">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <span class="eyebrow">TEDx Adana Fen 2026</span>
+          <h2 class="section-title">Organizasyon <span class="accent">ekibi.</span></h2>
+          <p class="section-intro">TEDx Adana Fen Lisesi 2026 organizasyon ekibi. Lisans kayıt detaylarına <a class="inline-link" href="https://www.ted.com/tedx/events/63622" target="_blank" rel="noopener">resmi TEDx etkinlik sayfasından</a> ulaşabilirsiniz.</p>
+          <div class="red-rule"></div>
+        </div>
+
+        <div class="team-grid">
+          <article class="team-card" data-reveal>
+            <h3>Organizatör</h3>
+            <div class="team-people">
+              <div class="team-person lead">Mehmet Ulaç Girgin</div>
+            </div>
+          </article>
+
+          <article class="team-card" data-reveal>
+            <h3>Co-organizatör</h3>
+            <div class="team-people">
+              <div class="team-person">Oya Pedük</div>
+            </div>
+          </article>
+
+          <article class="team-card" data-reveal>
+            <h3>Ana kadro</h3>
+            <div class="team-people team-people--two">
+              <div class="team-person">Alper Kırsay</div>
+              <div class="team-person">Öykü Dağ</div>
+              <div class="team-person">Tuncay Efe Özer</div>
+              <div class="team-person">Ali Bera Mert</div>
+              <div class="team-person">Kuzey Çelik</div>
+              <div class="team-person">Duru Körkün</div>
+              <div class="team-person">Nehir İmeci</div>
+              <div class="team-person">Nisan Koyuncu</div>
+              <div class="team-person">Alisa Ece Arabacı</div>
+              <div class="team-person">Melek Su Kara</div>
+            </div>
+          </article>
+        </div>
+
+        <details class="archive-accordion" data-reveal>
+          <summary>Geçmiş organizasyon kadrosunu görüntüle (2025) <span>+</span></summary>
+          <div class="archive-content">
+            <div class="archive-columns">
+              <div><h4>Organizatör</h4><p>Alya Erteni</p></div>
+              <div><h4>Co-organizatör</h4><p>Ömer Raif Özoğlu</p></div>
+              <div><h4>Geçmiş ana kadro</h4><p>Mehmet Ulaç Girgin · Alper Kırsay · Sude Söğütlü · Ali Bera Mert · Yusuf Tuna Ceylan</p></div>
+              <div><h4>Genel kadro</h4><p>Zehra Çaldır · Elif Su Özdemir · Umut Devrim Deveci · Kuzey Çelik · Yusuf Batuhan Gül · İkra Nur Aydın · Sena Önerden · Duru Hirasu Körkün · Buğlem Nisan Ekinci · Yavuz Emin Kaya · Berat Hüseyin Güllü</p></div>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SSS -->
+    <section class="section" id="sss">
+      <div class="container faq-layout">
+        <div class="faq-aside" data-reveal>
+          <span class="eyebrow">Merak ettiklerin</span>
+          <h2 class="section-title">Sıkça sorulan <span class="accent">sorular.</span></h2>
+          <p>Etkinlikle ilgili aklına takılanları burada yanıtlamaya çalıştık. İlgili resmi sayfalara ve formlara aşağıdaki bağlantılardan doğrudan ulaşabilirsin.</p>
+          <div class="faq-links">
+            <a class="inline-link" href="https://forms.gle/ftp5NkR4hjcYGonB7" target="_blank" rel="noopener">Katılım Formu ↗</a>
+            <a class="inline-link" href="https://www.ted.com/tedx/events/63622" target="_blank" rel="noopener">TEDx Lisans Sayfası ↗</a>
+            <a class="inline-link" href="https://instagram.com/tedxadanafen" target="_blank" rel="noopener">Instagram (@tedxadanafen) ↗</a>
+          </div>
+          <a class="button button-outline" href="mailto:tedxadanafen@gmail.com">Bize ulaş <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
+            <summary>TEDx Adana Fen Lisesi 2026 ne zaman ve nerede düzenlenecek?</summary>
+            <div class="faq-answer">Etkinliğimiz <strong>27 Aralık 2026</strong> tarihinde gerçekleştirilecektir; program başlangıç saati <strong>14.00</strong> olarak planlanmıştır. Mekân ile ilgili bilgiler paylaşılacaktır. Güncel duyurular için <a href="https://instagram.com/tedxadanafen" target="_blank" rel="noopener">@tedxadanafen</a> hesabını takip edebilirsiniz.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Bu yılın teması nedir?</summary>
+            <div class="faq-answer">2026 etkinliğimizin teması <strong>“Başarının Anatomisi”</strong>. Detaylı tema metnine <a href="#tema">Tema bölümü</a> üzerinden göz atabilir ve başarının farklı boyutlarını ele alan oturumları inceleyebilirsiniz.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>2026 etkinliğinde hangi konuşmacılar yer alacak?</summary>
+            <div class="faq-answer">Prof. Dr. Hasan Mandal, Prof. Dr. İrşadi Aksun, Gökhan Mutlay, Ali Bacaksızlar ve Pınar Caymaz bu yılın konuşmacı listesinde yer alıyor. Profillerine <a href="#konusmacilar">Konuşmacılar bölümü</a> üzerinden erişebilir, geçmiş yıl konuşmacılarını aynı alandaki arşivden görüntüleyebilirsiniz.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Etkinliğe nasıl katılabilirim?</summary>
+            <div class="faq-answer">Katılım için <a href="https://forms.gle/ftp5NkR4hjcYGonB7" target="_blank" rel="noopener">resmi katılım formunu</a> doldurabilirsiniz. Kayıt, kontenjan ve katılım koşullarına ilişkin güncel bilgiler formda ve <a href="https://instagram.com/tedxadanafen" target="_blank" rel="noopener">Instagram</a> duyurularımızda paylaşılacaktır.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Etkinlik ücretsiz mi?</summary>
+            <div class="faq-answer">Ücret ve katılım koşullarına ilişkin kesin bilgi <a href="https://forms.gle/ftp5NkR4hjcYGonB7" target="_blank" rel="noopener">kayıt formunda</a> ve resmi duyurularımızda belirtilecektir. Başvuru öncesinde güncel açıklamaları kontrol etmenizi öneririz.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Etkinlik ne kadar sürecek?</summary>
+            <div class="faq-answer">Etkinliğin kesin bitiş saati ve konuşma aralıkları <a href="#program">Program bölümü</a> netleştiğinde duyurulacaktır. Güncel programı bu sayfadan takip edebilirsiniz.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>Organizasyon ekibine veya sponsorluk ağına nasıl katılabilirim?</summary>
+            <div class="faq-answer">Ekibe katılım veya iş birliği/sponsorluk talepleri için <a href="#iletisim">İletişim bölümü</a> üzerinden e-posta gönderebilir ya da <a href="https://instagram.com/tedxadanafen" target="_blank" rel="noopener">@tedxadanafen</a> üzerinden bize ulaşabilirsiniz.</div>
+          </details>
+
+          <details class="faq-item">
+            <summary>TEDx ile TED arasındaki fark nedir?</summary>
+            <div class="faq-answer">TED, fikirlerin paylaşılmasını amaçlayan küresel konferans ve içerik platformudur. TEDx etkinlikleri ise TED'in TEDx programı kapsamında, yerel organizatörler tarafından bağımsız olarak düzenlenen etkinliklerdir. Etkinlik lisans kaydını <a href="https://www.ted.com/tedx/events/63622" target="_blank" rel="noopener">TEDx etkinlik sayfasından</a> inceleyebilirsiniz.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- İletişim -->
+    <section class="section contact-section" id="iletisim">
+      <div class="container">
+        <div class="join-panel" data-reveal>
+          <div class="join-content">
+            <span class="eyebrow">Bu hikâyenin parçası ol</span>
+            <h2 class="join-title">Ekibimize<br>katılmak ister misin?</h2>
+            <p>Fikir üretmeyi, sorumluluk almayı ve birlikte bir etkinlik ortaya çıkarmayı seviyorsan seni tanımak isteriz.</p>
+            <a class="button" href="mailto:tedxadanafen@gmail.com">Bize ulaş <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <div class="contact-bottom" data-reveal>
+          <div class="contact-item">
+            <small>E-posta</small>
+            <a href="mailto:tedxadanafen@gmail.com">tedxadanafen@gmail.com</a>
+          </div>
+          <div class="contact-item">
+            <small>Instagram</small>
+            <a href="https://instagram.com/tedxadanafen" target="_blank" rel="noopener">@tedxadanafen</a>
+          </div>
+          <div class="contact-item">
+            <small>Etkinlik yeri</small>
+            <span>Mekân ile ilgili bilgiler paylaşılacak</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="tedx-wordmark">TED<span class="x-sup">x</span></span> <span style="color:#fff; letter-spacing:.04em; font-weight:800;">ADANA FEN LİSESİ</span></div>
+      <div class="footer-note">© 2026 TEDx Adana Fen Lisesi · Bağımsız TEDx etkinliği</div>
     </div>
-  </div>
-</section>
+  </footer>
 
-<footer class="footer">
-  <div class="container d-flex flex-column flex-lg-row align-items-center justify-content-between gap-3">
-    <div>© 2026 TEDx Adana Fen — Tüm hakları saklıdır.</div>
-    <div class="muted">Bağımsız & topluluk destekli bir TEDx etkinliğidir.</div>
-  </div>
-</footer>
+  <a class="back-top" id="backTop" href="#anasayfa" aria-label="Sayfanın başına dön">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 15 7-7 7 7"/></svg>
+  </a>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (() => {
+      const menuToggle = document.getElementById('menuToggle');
+      const navLinks = document.getElementById('navLinks');
+      const body = document.body;
+
+      function closeMenu() {
+        navLinks.classList.remove('open');
+        body.classList.remove('menu-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', 'Menüyü aç');
+      }
+
+      menuToggle.addEventListener('click', () => {
+        const isOpen = navLinks.classList.toggle('open');
+        body.classList.toggle('menu-open', isOpen);
+        menuToggle.setAttribute('aria-expanded', String(isOpen));
+        menuToggle.setAttribute('aria-label', isOpen ? 'Menüyü kapat' : 'Menüyü aç');
+      });
+
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      window.addEventListener('resize', () => { if (window.innerWidth > 800) closeMenu(); });
+
+      const progress = document.getElementById('pageProgress');
+      const backTop = document.getElementById('backTop');
+      function updateScroll() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        progress.style.width = percent + '%';
+        backTop.classList.toggle('visible', window.scrollY > 600);
+      }
+      window.addEventListener('scroll', updateScroll, { passive: true });
+      updateScroll();
+
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const revealObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+      } else {
+        document.querySelectorAll('[data-reveal]').forEach(el => el.classList.add('revealed'));
+      }
+    })();
+  </script>
 </body>
 </html>
